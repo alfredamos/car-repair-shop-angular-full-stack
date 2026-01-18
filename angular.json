@@ -2,7 +2,8 @@
   "$schema": "./node_modules/@angular/cli/lib/config/schema.json",
   "version": 1,
   "cli": {
-    "packageManager": "pnpm"
+    "packageManager": "pnpm",
+    "analytics": "21aa3fba-7dce-48c3-90f9-8d1f07385b74"
   },
   "newProjectRoot": "projects",
   "projects": {
@@ -35,6 +36,9 @@
           },
           "configurations": {
             "production": {
+              "security": {
+                "autoCsp": true
+              },
               "budgets": [
                 {
                   "type": "initial",
@@ -49,6 +53,16 @@
               ],
               "outputHashing": "all"
             },
+            "uat": {
+              "security": {
+                "autoCsp": false
+              }
+            },
+            "staging": {
+              "security": {
+                "autoCsp": false
+              }
+            },
             "development": {
               "optimization": false,
               "extractLicenses": false,
@@ -59,12 +73,16 @@
         },
         "serve": {
           "builder": "@angular/build:dev-server",
+          "options": {
+            "proxyConfig": "src/proxy.conf.json"
+          },
           "configurations": {
             "production": {
               "buildTarget": "car-repair-shop-angular-full-stack:build:production"
             },
             "development": {
-              "buildTarget": "car-repair-shop-angular-full-stack:build:development"
+              "buildTarget": "car-repair-shop-angular-full-stack:build:development",
+              "proxyConfig": "src/proxy.conf.json"
             }
           },
           "defaultConfiguration": "development"
