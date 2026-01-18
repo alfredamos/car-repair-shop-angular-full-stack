@@ -1,0 +1,4 @@
+<app-ticket-table
+  [tickets]="ticketService.tickets()"
+  (onJobCompleted)="jobCompleted($event)"
+/>

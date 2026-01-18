@@ -1,0 +1,5 @@
+<app-customer-table
+  [customers]="customerService.customers()"
+  (onMakeActive)="makeActiveOrDeactivate($event)"
+/>
+

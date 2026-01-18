@@ -1,0 +1,10 @@
+<app-ticket-form
+  [customers]="customers()"
+  [formLabel]="formLabel()"
+  [initialTicketInfo]="initialTicketInfo()"
+  [users]="users()"
+  (onBackButton)="backButton()"
+  (onResetButton)="resetButton()"
+  (onSubmitForm)="submitForm($event)"
+/>
+
