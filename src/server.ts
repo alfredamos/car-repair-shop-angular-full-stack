@@ -55,7 +55,7 @@ app.use(authenticationMiddleware);
 
 //----> Auth routes.
 app.use("/api/auth", authRoute);
-+
+
 //----> Customer routes.
 app.use("/api/customers", customerRoute);
 
